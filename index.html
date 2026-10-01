@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermes Health</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Hermes Health</h1>
+    <p class="tagline">A private, single-user integration for Google Health data.</p>
+  </header>
+
+  <section>
+    <h2>What this is</h2>
+    <p>
+      Hermes Health is a personal software project. It is not a public service,
+      it has no sign-up, and it has no users other than its developer.
+      It connects one Google Account &mdash; the developer's own &mdash; to the
+      Google Health API so that Pixel Watch and Fitbit health data can be read
+      back and turned into a personal morning summary and long-term charts.
+    </p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <ul>
+      <li>Reads sleep sessions, sleep stages and sleep efficiency.</li>
+      <li>Reads heart-rate variability, heart rate and blood oxygen.</li>
+      <li>Reads daily step counts and active minutes.</li>
+      <li>Reads the basic Google Health profile for the connected account.</li>
+      <li>Stores a rolling daily history so trends can be charted beyond the window the API exposes.</li>
+    </ul>
+    <p>
+      Every scope requested is read-only. The integration never writes to,
+      modifies or deletes anything in Google Health.
+    </p>
+  </section>
+
+  <section>
+    <h2>Where the data lives</h2>
+    <p>
+      Data is held on a private, self-hosted server controlled by the developer,
+      and is used only to produce summaries and charts for that one account.
+      It is not sold, published, shared with third parties, or used for
+      advertising, and no analytics or tracking is present on this site.
+    </p>
+    <p>See the <a href="privacy.html">privacy policy</a> for detail.</p>
+  </section>
+
+  <section>
+    <h2>Links</h2>
+    <ul class="links">
+      <li><a href="privacy.html">Privacy policy</a></li>
+      <li><a href="terms.html">Terms of service</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Contact: <a href="mailto:benjolisto@gmail.com">benjolisto@gmail.com</a></p>
+    <p class="fine">Hermes Health is a personal project and is not affiliated with Google LLC or Fitbit.</p>
+  </footer>
+</main>
+</body>
+</html>
