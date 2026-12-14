@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knox — authorisation complete</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.05rem;
+        background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:14px 16px;
+        word-break:break-all;color:#e6edf3;margin:14px 0}
+  .big{font-size:2.6rem;letter-spacing:.06em;color:#5ee0a8;font-weight:700}
+  .hint{color:#8b949e;font-size:.92rem}
+  button{background:#238636;border:0;color:#fff;padding:10px 16px;border-radius:6px;
+         font-size:.95rem;cursor:pointer;margin-top:6px}
+  button:active{background:#2ea043}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="h">Authorisation complete</h1>
+  <p class="hint" id="p">Copy the code below and send it back to Knox. It expires in 30 seconds.</p>
+  <div class="big" id="code">—</div>
+  <div class="code" id="full"></div>
+  <button id="copy">Copy code</button>
+  <p class="hint" style="margin-top:22px" id="state"></p>
+</main>
+<script>
+  // Withings redirects here with ?code=...&state=...
+  // There is no server on this page: the code is shown so it can be pasted back
+  // into the chat. Nothing is stored, logged or sent anywhere.
+  var q = new URLSearchParams(location.search);
+  var code = q.get('code') || q.get('authorization_code') || '';
+  var err = q.get('error') || q.get('status');
+  var codeEl = document.getElementById('code');
+  var fullEl = document.getElementById('full');
+  var btn = document.getElementById('copy');
+  if (code) {
+    codeEl.textContent = code;
+    fullEl.textContent = location.href;
+    btn.onclick = function () {
+      navigator.clipboard.writeText(code).then(function () {
+        btn.textContent = 'Copied';
+      });
+    };
+    document.getElementById('state').textContent = 'state=' + (q.get('state') || '—');
+  } else {
+    document.getElementById('h').textContent = 'No code in this URL';
+    codeEl.textContent = '';
+    document.getElementById('p').textContent =
+      'This page only does something after a Withings authorisation redirect.';
+    btn.style.display = 'none';
+    if (err) fullEl.textContent = 'error: ' + err;
+  }
+</script>
+</body>
+</html>
