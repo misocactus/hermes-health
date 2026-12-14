@@ -23,6 +23,8 @@
   <div class="big" id="code">—</div>
   <div class="code" id="full"></div>
   <button id="copy">Copy code</button>
+  <a id="tg" style="display:none;margin-left:10px;background:#2481cc;color:#fff;text-decoration:none;
+     padding:10px 16px;border-radius:6px;font-size:.95rem" href="#">Send to Knox</a>
   <p class="hint" style="margin-top:22px" id="state"></p>
 </main>
 <script>
@@ -38,6 +40,14 @@
   if (code) {
     codeEl.textContent = code;
     fullEl.textContent = location.href;
+    // Auto-copy: the code dies in 30 seconds, so do not make him do two actions.
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(function(){ btn.textContent = 'Copied — paste it in Telegram'; }).catch(function(){});
+    }
+    var tg = document.getElementById('tg');
+    tg.style.display = 'inline-block';
+    tg.href = 'https://t.me/bknotifier_bot?text=' + encodeURIComponent(code);
+    tg.textContent = 'Send to Knox';
     btn.onclick = function () {
       navigator.clipboard.writeText(code).then(function () {
         btn.textContent = 'Copied';
